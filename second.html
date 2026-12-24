@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Programming — Feature Card</title>
+  <style>
+    /* ================================
+       1. Design System (CSS Variables)
+       ================================ */
+    :root {
+      --bg-page: #0a0c10;          /* Deep dark background */
+      --bg-card: #12151c;          /* Slightly elevated card surface */
+      --bg-details: #181c26;       /* Subtle panel for expanded info */
+      --text-primary: #f3f4f6;     /* Crisp off-white text */
+      --text-muted: #9ca3af;       /* Soft gray for body copy */
+      --accent: #a3e635;           /* Vibrant lime green accent */
+      --accent-hover: #bef264;     /* Brighter lime for hover */
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ================================
+       2. Base Reset & Page Centering
+       ================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* ================================
+       3. Feature Card Container
+       ================================ */
+    .feature-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem; /* Balanced, consistent inner padding */
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem; /* Uniform vertical rhythm between sections */
+      /* Layered subtle shadow for crisp separation from the dark background */
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        0 12px 28px rgba(0, 0, 0, 0.25);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    /* Smooth lift, stronger depth shadow, and soft lime accent border on hover */
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(163, 230, 53, 0.45);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(163, 230, 53, 0.12);
+    }
+
+    /* ================================
+       4. Decorative Icon Badge
+       ================================ */
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: rgba(163, 230, 53, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .feature-card:hover .card-icon {
+      background-color: var(--accent);
+      color: var(--bg-page);
+      transform: scale(1.06) rotate(-4deg);
+    }
+
+    /* ================================
+       5. Title & Description
+       ================================ */
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem; /* Clean spacing between heading and text */
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .card-description {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ================================
+       6. Explore More Button
+       ================================ */
+    .card-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--accent);
+      color: var(--bg-page);
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-button:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(163, 230, 53, 0.3);
+    }
+
+    .card-button:active {
+      transform: translateY(0);
+    }
+
+    .card-button .arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .card-button:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* ================================
+       7. Expandable Details Panel
+       ================================ */
+    .card-details {
+      width: 100%;
+      background-color: var(--bg-details);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 0 1.25rem;
+      /* Collapse margin when closed so spacing stays exact */
+      margin-top: -1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        padding 0.3s ease,
+        margin-top 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .card-details.open {
+      margin-top: 0;
+      max-height: 200px;
+      opacity: 1;
+      padding: 1.15rem 1.25rem;
+      border-color: var(--border-subtle);
+    }
+
+    .card-details ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-details li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ================================
+       8. Responsive Adjustment
+       ================================ */
+    @media (max-width: 480px) {
+      .feature-card {
+        padding: 1.5rem;
+        gap: 1.25rem;
+      }
+
+      .card-details {
+        margin-top: -1.25rem;
+      }
+
+      .card-details.open {
+        margin-top: 0;
+      }
+
+      .card-title {
+        font-size: 1.35rem;
+      }
+
+      .card-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Feature Card -->
+  <article class="feature-card">
+    <!-- Decorative SVG Icon -->
+    <div class="card-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    </div>
+
+    <!-- Title & Description -->
+    <div class="card-content">
+      <h2 class="card-title">Learn Programming</h2>
+      <p class="card-description">
+        Build real-world projects from day one with hands-on lessons in Python, JavaScript, and web development—designed to take you from curious beginner to confident creator.
+      </p>
+    </div>
+
+    <!-- Working Action Button -->
+    <button
+      type="button"
+      class="card-button"
+      id="exploreBtn"
+      aria-expanded="false"
+      aria-controls="moreDetails"
+    >
+      <span id="btnText">Explore More</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </button>
+
+    <!-- Hidden Info Revealed When Button Is Clicked -->
+    <div class="card-details" id="moreDetails">
+      <ul>
+        <li>Interactive coding challenges &amp; mini-projects</li>
+        <li>Beginner-friendly tracks in Python &amp; Web Dev</li>
+        <li>Learn at your own pace with zero prior experience</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Beginner-Friendly JS for Working Button -->
+  <script>
+    const exploreBtn = document.getElementById("exploreBtn");
+    const btnText = document.getElementById("btnText");
+    const moreDetails = document.getElementById("moreDetails");
+
+    exploreBtn.addEventListener("click", () => {
+      const isOpen = moreDetails.classList.toggle("open");
+      exploreBtn.setAttribute("aria-expanded", isOpen);
+      btnText.textContent = isOpen ? "Show Less" : "Explore More";
+    });
+  </script>
+
+</body>
+</html>

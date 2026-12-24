@@ -1,0 +1,24 @@
+promt 1: index.html
+I am building a modern technology website for a startup that introduces young people to technology and programming. 
+Act as a senior front end developer with strong UI/UX design experience. Create a responsive navigation bar containing
+a logo on the left, four navigation links (Home, About, Courses, and Contact), and a get Started button on the right.
+The navigation bar should adapt to desktop, tablet, and mobile screens. Generate the complete code in one HTML file
+with  CSS, without using any frameworks or external libraries. Use a modern, minimalistic, technology inspired 
+design with  dark background, lime green accents, smooth hover effects, and rounded buttons. The target audience
+is students and young people. Make sure the spacing consistent, the links are clickable, and the code is 
+beginner friendly
+"""First, briefly plan the structure of the component step by step, then generate the complete code"""
+
+promt 2: second.html
+I am creating a technology and programming website for students, and I need a feature card to introduce one of the 
+learning opportunities available on the platform. Act as an experienced UI/UX designer and front end developer.
+Create a modern feature card containing a decorative icon, the title "Learn Programming", a short description explaining
+the opportunity to learn programming, and an "Explore More" button. Provide the complete code in one HTML file with
+internal CSS, without using frameworks or external libraries. Use a clean, minimalistic design with a dark background,
+lime green accents, rounded corners, subtle shadows, and smooth hover animations. The target audience is students
+aged 15–22. Make the card responsive, visually appealing, well-organized, and easy for a beginner to understand.
+Ensure the button works correctly.
+
+Improve the previous feature card design by making the spacing and alignment more consistent, adding a subtle shadow,
+and improving the hover animation. Make sure the card remains responsive on smaller screens. Keep the same content,
+color palette, and overall structure. Do not unnecessarily complicate the code, and keep it beginner-friendly.
